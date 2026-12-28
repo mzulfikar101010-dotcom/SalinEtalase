@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salin Produk TikTok</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#f6f5f2;--surface:#fff;--ink:#1d1d1f;--mute:#6b6b70;--line:#dedcd6;--line-2:#eeece7;--acc:#1f6f5c;--acc-soft:#e3f1ec;--acc-ink:#fff;--ok:#1e7d3a;--ok-bg:#e4f4e8;--warn:#9a5b00;--warn-bg:#fdf1dc;--err:#b3261e;--err-bg:#fbe6e4;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--font)}
+[hidden]{display:none!important}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+header .in{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+header .logo{width:34px;height:34px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none}
+header .logo svg{width:20px;height:20px}
+header h1{font:650 17px var(--font);margin:0;flex:1}
+main{max-width:1100px;margin:0 auto;padding:18px 14px 64px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.card h2{font:600 17px var(--font);margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.card h2 .n{width:24px;height:24px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-size:13px;flex:none}
+.sub{color:var(--mute);font-size:13.5px;margin:0 0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:24px 14px;text-align:center;color:var(--mute);cursor:pointer;transition:.15s;background:var(--bg);min-height:130px;display:flex;flex-direction:column;justify-content:center}
+.drop.on,.drop:hover,.drop:focus-visible{border-color:var(--acc);background:var(--acc-soft);outline:none}
+.drop.ada{border-style:solid;border-color:var(--acc);background:#fff}
+.drop .lbl{font:700 12px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.drop b{color:var(--ink);font-size:15px;overflow-wrap:anywhere}.drop small{display:block;margin-top:6px}
+.opsi{display:flex;flex-wrap:wrap;gap:8px}
+.opsi label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px;background:#fff;user-select:none}
+.opsi label:has(input:checked){border-color:var(--acc);background:var(--acc-soft);color:var(--acc);font-weight:600}
+.opsi input{accent-color:var(--acc);margin:0}
+button{font:600 14px var(--font);border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 18px;cursor:pointer}
+button:hover{background:var(--line-2)}
+button.p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-size:15px;padding:11px 24px}
+button.p:hover{filter:brightness(1.1);background:var(--acc)}
+button:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.msg{margin:12px 0 0;font-size:13.5px;color:var(--mute)}.msg.e{color:var(--err)}.msg.w{color:var(--warn)}.msg.ok{color:var(--ok)}
+.tblw{overflow-x:auto;margin:0 -4px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+th{background:#333;color:#fff;font-weight:600;text-align:left;padding:8px 10px;font-size:12.5px;white-space:nowrap}
+th:first-child{border-radius:10px 0 0 0}th:last-child{border-radius:0 10px 0 0}
+td{padding:9px 10px;border-bottom:1px solid var(--line-2);vertical-align:top}
+td.no{color:var(--mute);text-align:right;width:36px}
+td .old{color:var(--mute);text-decoration:line-through;font-size:12.5px;overflow-wrap:anywhere}
+td .new{font-weight:600;overflow-wrap:anywhere}
+td small{display:block;color:var(--mute);font-size:12px}
+td select{width:100%;max-width:340px;font:400 13.5px var(--font);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.num .ch{color:var(--acc);font-weight:600}
+tr.skip td{opacity:.5}
+.tag{display:inline-block;font-weight:600;font-size:11.5px;padding:2px 9px;border-radius:999px;margin:4px 4px 0 0;background:var(--line-2);color:var(--mute)}
+.tag.w{background:var(--warn-bg);color:var(--warn)}.tag.e{background:var(--err-bg);color:var(--err)}.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.sum div{background:var(--bg);border-radius:12px;padding:10px 14px}
+.sum b{display:block;font:600 24px/1.1 var(--font)}.sum span{color:var(--mute);font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translate(-50%,20px);opacity:0;background:#323232;color:#fff;padding:12px 18px;border-radius:8px;font-size:14px;transition:.25s;pointer-events:none;max-width:90%;text-align:center;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></span>
+ <h1>Salin Produk TikTok</h1>
+ <button id="inst" type="button" hidden>Instal</button>
+</div></header>
+
+<main>
+<section class="card">
+ <h2><span class="n">1</span>Upload file Edit Produk Massal</h2>
+ <p class="sub">Dua file Excel hasil <b>Edit produk massal</b> di Seller Center. Toko B adalah file dari etalase dummy (produk salinan) yang mau diisi.</p>
+ <div class="two">
+  <div class="drop" id="dzA" tabindex="0" role="button"><div class="lbl">Toko A · sumber</div><b>Tarik file Excel ke sini</b><small>atau klik untuk memilih (.xlsx)</small></div>
+  <div class="drop" id="dzB" tabindex="0" role="button"><div class="lbl">Toko B · tujuan</div><b>Tarik file Excel ke sini</b><small>atau klik untuk memilih (.xlsx)</small></div>
+ </div>
+ <input type="file" id="fiA" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+ <input type="file" id="fiB" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+ <p class="msg" id="m1" hidden></p>
+</section>
+
+<section class="card">
+ <h2><span class="n">2</span>Yang disalin dari Toko A</h2>
+ <p class="sub">Kolom lain (ID produk, kategori, merek, atribut, Nomor Registrasi, COD, dll.) tetap milik Toko B.</p>
+ <div class="opsi" id="opsi"></div>
+</section>
+
+<section class="card" id="cRes" hidden>
+ <h2><span class="n">3</span>Pasangan produk</h2>
+ <p class="sub">Urutannya otomatis disamakan baris per baris (baris 1 Toko A → baris 1 Toko B, dst.). Kalau ada yang salah pasang, ganti lewat pilihan di kolom “Ambil dari Toko A”.</p>
+ <div class="sum" id="sum"></div>
+ <div id="warn"></div>
+ <div class="tblw"><table><thead><tr><th>#</th><th>Produk Toko B</th><th>Ambil dari Toko A</th><th>Harga</th><th>Stok</th><th>Berat</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <div class="acts">
+  <button class="p" id="go" type="button">Buat file untuk Toko B</button>
+  <button id="urut" type="button">Pasangkan ulang sesuai urutan</button>
+ </div>
+ <p class="msg" id="m3" hidden></p>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= ZIP + XLSX (baca, ubah, tulis ulang tanpa merusak isi lain) ================= */
+const enc = new TextEncoder(), dec = new TextDecoder();
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = (u8) => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+const esc = (s) => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const escA = (s) => esc(s).replace(/"/g, "&quot;");
+const unesc = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+  .replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, "&");
+const attrs = (tag) => { const o = {}; tag.replace(/([\w:.-]+)\s*=\s*"([^"]*)"/g, (m, k, v) => { o[k] = unesc(v); return m; }); return o; };
+const colIdx = (L) => { let n = 0; for (const ch of L) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
+const colName = (i) => { let s = ""; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+
+async function pipa(u8, stream) { return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(stream)).arrayBuffer()); }
+
+function bukaZip(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  let e = u8.length - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error("File ini bukan Excel (.xlsx) yang valid.");
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+  const list = [];
+  for (let i = 0; i < n; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) throw new Error("File Excel rusak.");
+    const flag = dv.getUint16(p + 8, true), method = dv.getUint16(p + 10, true), time = dv.getUint16(p + 12, true), date = dv.getUint16(p + 14, true);
+    const crc = dv.getUint32(p + 16, true), csize = dv.getUint32(p + 20, true), usize = dv.getUint32(p + 24, true);
+    const nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), lho = dv.getUint32(p + 42, true);
+    const nameB = u8.slice(p + 46, p + 46 + nlen), name = dec.decode(nameB);
+    const start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true);
+    list.push({ name, nameB, flag, method, time, date, crc, csize, usize, raw: u8.subarray(start, start + csize) });
+    p += 46 + nlen + xlen + clen;
+  }
+  return list;
+}
+async function isiEntri(f) {
+  if (f.method === 0) return f.raw;
+  if (f.method === 8) {
+    if (typeof DecompressionStream === "undefined") throw new Error("Browser ini terlalu lama. Pakai Chrome versi terbaru.");
+    return pipa(f.raw, new DecompressionStream("deflate-raw"));
+  }
+  throw new Error("Format kompresi file Excel tidak didukung.");
+}
+async function tulisZip(list) {
+  const parts = [], cd = []; let off = 0;
+  for (const f of list) {
+    if (f.baru) {                                   // file yang diubah: kompres ulang
+      const data = enc.encode(f.baru);
+      f.crc = crc32(data); f.usize = data.length;
+      if (typeof CompressionStream !== "undefined") { f.raw = await pipa(data, new CompressionStream("deflate-raw")); f.method = 8; }
+      else { f.raw = data; f.method = 0; }
+      f.csize = f.raw.length;
+    }
+    const flag = (f.flag & 0x0800);                 // sisakan hanya tanda nama UTF-8
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, flag, true); lh.setUint16(8, f.method, true);
+    lh.setUint16(10, f.time, true); lh.setUint16(12, f.date, true); lh.setUint32(14, f.crc, true);
+    lh.setUint32(18, f.csize, true); lh.setUint32(22, f.usize, true); lh.setUint16(26, f.nameB.length, true);
+    parts.push(new Uint8Array(lh.buffer), f.nameB, f.raw);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, flag, true); ch.setUint16(10, f.method, true);
+    ch.setUint16(12, f.time, true); ch.setUint16(14, f.date, true); ch.setUint32(16, f.crc, true);
+    ch.setUint32(20, f.csize, true); ch.setUint32(24, f.usize, true); ch.setUint16(28, f.nameB.length, true); ch.setUint32(42, off, true);
+    cd.push(new Uint8Array(ch.buffer), f.nameB);
+    off += 30 + f.nameB.length + f.raw.length;
+  }
+  let cdSize = 0; cd.forEach(x => cdSize += x.length);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, list.length, true); end.setUint16(10, list.length, true);
+  end.setUint32(12, cdSize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...cd, new Uint8Array(end.buffer)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+
+const RE_SI = /<si\b[^>]*\/>|<si\b[^>]*>[\s\S]*?<\/si>/g;
+const teksSi = (si) => [...si.replace(/<rPh\b[\s\S]*?<\/rPh>/g, "").matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map(x => unesc(x[1])).join("");
+
+/* Baca satu file template TikTok: cari sheet "Template", judul kolom (baris 1) dan baris produk (baris 6 dst.) */
+async function bacaTemplate(file) {
+  const buf = await file.arrayBuffer();
+  const list = bukaZip(buf), cari = (n) => list.find(f => f.name === n);
+  const teks = async (n) => { const f = cari(n); return f ? dec.decode(await isiEntri(f)) : null; };
+  const wb = await teks("xl/workbook.xml");
+  if (!wb) throw new Error("File ini bukan Excel (.xlsx) yang valid.");
+  const rels = {};
+  ((await teks("xl/_rels/workbook.xml.rels")) || "").match(/<Relationship\b[^>]*>/g)?.forEach(t => { const a = attrs(t); rels[a.Id] = a.Target; });
+  const tags = (wb.match(/<sheet\b[^>]*>/g) || []).map(attrs);
+  const sh = tags.find(a => String(a.name).trim().toLowerCase() === "template") || tags[0];
+  if (!sh) throw new Error("Sheet tidak ditemukan.");
+  let target = rels[sh["r:id"]] || "worksheets/sheet1.xml";
+  target = target.startsWith("/") ? target.slice(1) : "xl/" + target.replace(/^\.\//, "");
+  const sheetXml = await teks(target);
+  if (!sheetXml) throw new Error("Isi sheet Template tidak terbaca.");
+  const ssXml = await teks("xl/sharedStrings.xml");
+  const shared = ssXml ? (ssXml.match(RE_SI) || []).map(teksSi) : [];
+
+  /* baris → { nomor, sel: {kolom: {nilai, angka}} } */
+  const baris = [];
+  for (const m of sheetXml.matchAll(/<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g)) {
+    const r = +attrs(m[1]).r; if (!r) continue;
+    const sel = {};
+    for (const c of (m[2] || "").matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const a = attrs(c[1]), mm = /^([A-Z]+)\d+$/.exec(a.r || ""); if (!mm) continue;
+      const inner = c[2] || ""; let v = "", angka = false;
+      if (a.t === "inlineStr") v = [...inner.matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map(x => unesc(x[1])).join("");
+      else { const vv = /<v>([\s\S]*?)<\/v>/.exec(inner); if (vv) { if (a.t === "s") v = shared[+vv[1]] ?? ""; else if (a.t === "str" || a.t === "e") v = unesc(vv[1]); else if (a.t === "b") v = vv[1] === "1" ? "TRUE" : "FALSE"; else { v = vv[1]; angka = true; } } }
+      sel[colIdx(mm[1])] = { v, angka };
+    }
+    baris.push({ r, sel });
+  }
+  const b1 = baris.find(b => b.r === 1);
+  if (!b1) throw new Error("Judul kolom tidak ditemukan. Pastikan ini file Edit produk massal dari Seller Center.");
+  const kolom = {}; Object.entries(b1.sel).forEach(([i, c]) => { if (c.v) kolom[String(c.v).trim()] = +i; });
+  if (kolom.product_name == null || kolom.product_id == null)
+    throw new Error("Kolom product_name / product_id tidak ada. Pastikan ini file Edit produk massal TikTok/Tokopedia.");
+  const val = (b, k) => kolom[k] == null ? "" : String(b.sel[kolom[k]]?.v ?? "");
+  const produk = baris.filter(b => b.r >= 6 && (val(b, "product_id") || val(b, "sku_id") || val(b, "product_name")))
+    .map(b => ({ r: b.r, sel: b.sel, val: (k) => val(b, k) }));
+  return { file, list, target, sheetXml, ssXml, kolom, produk };
+}
+
+/* ================= Data ================= */
+const FIELDS = [
+  { id: "nama", label: "Nama produk", keys: ["product_name"], on: true },
+  { id: "desk", label: "Deskripsi", keys: ["product_description"], on: true },
+  { id: "harga", label: "Harga", keys: ["price"], on: true },
+  { id: "stok", label: "Kuantitas (stok)", keys: ["quantity"], on: true },
+  { id: "berat", label: "Berat paket", keys: ["parcel_weight"], on: true },
+  { id: "dim", label: "Panjang × lebar × tinggi", keys: ["parcel_length", "parcel_width", "parcel_height"], on: false },
+  { id: "foto", label: "Foto produk", keys: ["main_image", "image_2", "image_3", "image_4", "image_5", "image_6", "image_7", "image_8", "image_9"], on: false },
+  { id: "sku", label: "SKU penjual", keys: ["seller_sku"], on: false },
+];
+let OPSI = {}; try { OPSI = JSON.parse(localStorage.getItem("sp-opsi") || "{}"); } catch (e) {}
+FIELDS.forEach(f => { if (OPSI[f.id] == null) OPSI[f.id] = f.on; });
+let A = null, B = null, PASANG = [];   // PASANG[i] = indeks produk A untuk produk B ke-i, atau -1
+
+const $ = (id) => document.getElementById(id);
+function toast(t, ms = 3200) { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), ms); }
+function pesan(id, t, cls = "") { const el = $(id); el.hidden = !t; el.textContent = t || ""; el.className = "msg " + cls; }
+const rp = (v) => { const n = Number(String(v).replace(/[^\d.-]/g, "")); return v === "" || !isFinite(n) ? (v || "–") : "Rp" + n.toLocaleString("id-ID"); };
+const pendek = (s, n = 70) => (s = String(s || "")).length > n ? s.slice(0, n - 1) + "…" : s;
+const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+/* opsi kolom */
+FIELDS.forEach(f => {
+  const l = mk("label"), c = document.createElement("input");
+  c.type = "checkbox"; c.checked = !!OPSI[f.id];
+  c.addEventListener("change", () => { OPSI[f.id] = c.checked; try { localStorage.setItem("sp-opsi", JSON.stringify(OPSI)); } catch (e) {} render(); });
+  l.append(c, document.createTextNode(f.label)); $("opsi").append(l);
+});
+const kunciAktif = () => FIELDS.filter(f => OPSI[f.id]).flatMap(f => f.keys);
+
+/* upload */
+function pasangDrop(dz, fi, sisi) {
+  dz.addEventListener("click", () => fi.click());
+  dz.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fi.click(); } });
+  ["dragenter", "dragover"].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add("on"); }));
+  ["dragleave", "drop"].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.remove("on"); }));
+  dz.addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f) muat(f, sisi, dz); });
+  fi.addEventListener("change", () => { const f = fi.files[0]; fi.value = ""; if (f) muat(f, sisi, dz); });
+}
+async function muat(f, sisi, dz) {
+  pesan("m1", ""); pesan("m3", "");
+  try {
+    const t = await bacaTemplate(f);
+    if (!t.produk.length) throw new Error("Tidak ada produk di file " + f.name + ".");
+    if (sisi === "A") A = t; else B = t;
+    dz.classList.add("ada");
+    dz.innerHTML = "";
+    dz.append(mk("div", "lbl", sisi === "A" ? "Toko A · sumber" : "Toko B · tujuan"), mk("b", "", f.name), mk("small", "", t.produk.length + " baris produk · klik untuk ganti file"));
+    if (A && B) { pasangUrut(); $("cRes").hidden = false; render(); $("cRes").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  } catch (err) { pesan("m1", (sisi === "A" ? "Toko A: " : "Toko B: ") + (err.message || err), "e"); }
+}
+pasangDrop($("dzA"), $("fiA"), "A");
+pasangDrop($("dzB"), $("fiB"), "B");
+function pasangUrut() { PASANG = B.produk.map((_, i) => i < A.produk.length ? i : -1); }
+$("urut").addEventListener("click", () => { pasangUrut(); render(); toast("Dipasangkan ulang sesuai urutan baris"); });
+
+/* tabel pasangan */
+function render() {
+  if (!A || !B) return;
+  const tb = $("tb"); tb.innerHTML = "";
+  const keys = kunciAktif(), dipakai = {};
+  PASANG.forEach(i => { if (i >= 0) dipakai[i] = (dipakai[i] || 0) + 1; });
+  let nUbah = 0;
+  B.produk.forEach((pb, bi) => {
+    const ai = PASANG[bi], pa = ai >= 0 ? A.produk[ai] : null;
+    const tr = mk("tr", pa ? "" : "skip");
+    tr.append(mk("td", "no", bi + 1));
+    const tdB = mk("td");
+    if (pa && OPSI.nama && pa.val("product_name") !== pb.val("product_name")) { tdB.append(mk("div", "old", pendek(pb.val("product_name"), 90)), mk("div", "new", pendek(pa.val("product_name"), 90))); }
+    else tdB.append(mk("div", "new", pendek(pb.val("product_name"), 90)));
+    tdB.append(mk("small", "", "ID " + pb.val("product_id")));
+    if (pa) {
+      const tg = [];
+      if (pa.val("category") && pb.val("category") && pa.val("category") !== pb.val("category")) tg.push(["w", "Kategori beda — tetap " + pendek(pb.val("category").replace(/\s*\(\d+\)\s*$/, ""), 30)]);
+      if (dipakai[ai] > 1) tg.push(["e", "Produk A ini dipakai " + dipakai[ai] + "×"]);
+      ["price", "quantity", "parcel_weight"].forEach((k, j) => { if (keys.includes(k) && !(Number(pa.val(k)) > 0)) tg.push(["e", ["Harga", "Stok", "Berat"][j] + " di Toko A kosong/0"]); });
+      if (keys.includes("main_image") && !pa.val("main_image")) tg.push(["e", "Gambar utama di Toko A kosong"]);
+      tg.forEach(([c, t]) => tdB.append(mk("span", "tag " + c, t)));
+    } else tdB.append(mk("span", "tag", "Tidak diubah"));
+    tr.append(tdB);
+    const tdS = mk("td"), sel = document.createElement("select");
+    sel.append(new Option("— jangan diubah —", "-1"));
+    A.produk.forEach((p, i) => sel.append(new Option((i + 1) + ". " + pendek(p.val("product_name"), 60), String(i))));
+    sel.value = String(ai);
+    sel.addEventListener("change", () => { PASANG[bi] = +sel.value; render(); });
+    tdS.append(sel); tr.append(tdS);
+    [["price", rp], ["quantity", (v) => v || "–"], ["parcel_weight", (v) => v ? v + " g" : "–"]].forEach(([k, f]) => {
+      const td = mk("td", "num");
+      if (pa && keys.includes(k) && pa.val(k) !== pb.val(k)) { td.append(mk("div", "old", f(pb.val(k))), mk("div", "ch", f(pa.val(k)))); }
+      else td.textContent = f(pb.val(k));
+      tr.append(td);
+    });
+    if (pa) nUbah++;
+    tb.append(tr);
+  });
+  $("sum").innerHTML = "";
+  [[A.produk.length, "produk di Toko A"], [B.produk.length, "produk di Toko B"], [nUbah, "akan diisi"]].forEach(([n, t]) => { const d = mk("div"); d.append(mk("b", "", n), mk("span", "", t)); $("sum").append(d); });
+  const w = $("warn"); w.innerHTML = "";
+  if (A.produk.length !== B.produk.length) w.append(mk("p", "msg w", `Jumlah baris beda (Toko A ${A.produk.length}, Toko B ${B.produk.length}). Cek lagi pasangannya, mungkin ada produk yang belum masuk etalase dummy.`));
+  const hilang = keys.filter(k => A.kolom[k] == null || B.kolom[k] == null);
+  if (hilang.length) w.append(mk("p", "msg w", "Kolom ini tidak ada di salah satu file, jadi dilewati: " + hilang.join(", ")));
+  $("go").disabled = !nUbah || !keys.length;
+}
+
+/* ================= Tulis file Toko B ================= */
+function ubahSel(xml, r, ci, isi) {
+  const ref = colName(ci) + r;
+  const reRow = new RegExp('<row\\b[^>]*\\br="' + r + '"[^>]*?(?:/>|>[\\s\\S]*?</row>)');
+  const mRow = reRow.exec(xml);
+  if (!mRow) return xml;                                         // baris tidak ada: lewati
+  let row = mRow[0];
+  const reC = new RegExp('<c\\b[^>]*\\br="' + ref + '"[^>]*?(?:/>|>[\\s\\S]*?</c>)');
+  const mC = reC.exec(row);
+  const s = mC ? (/\bs="(\d+)"/.exec(mC[0]) || [])[1] : null;
+  const sa = s != null ? ` s="${s}"` : "";
+  const baru = isi == null ? `<c r="${ref}"${sa}/>` : isi.angka ? `<c r="${ref}"${sa}><v>${esc(isi.v)}</v></c>` : `<c r="${ref}"${sa} t="s"><v>${isi.idx}</v></c>`;
+  if (mC) row = row.slice(0, mC.index) + baru + row.slice(mC.index + mC[0].length);
+  else {
+    if (row.endsWith("/>")) row = row.slice(0, -2) + ">" + baru + "</row>";
+    else {
+      let pos = row.lastIndexOf("</row>");
+      for (const c of row.matchAll(/<c\b[^>]*\br="([A-Z]+)\d+"/g)) if (colIdx(c[1]) > ci) { pos = c.index; break; }
+      row = row.slice(0, pos) + baru + row.slice(pos);
+    }
+  }
+  return xml.slice(0, mRow.index) + row + xml.slice(mRow.index + mRow[0].length);
+}
+
+$("go").addEventListener("click", async () => {
+  const btn = $("go"); btn.disabled = true; pesan("m3", "Membuat file…");
+  try {
+    const keys = kunciAktif().filter(k => A.kolom[k] != null && B.kolom[k] != null);
+    let xml = B.sheetXml, ss = B.ssXml;
+    const tambahan = []; let nSi = ss ? (ss.match(RE_SI) || []).length : 0;
+    const idxStr = {};
+    const simpanTeks = (v) => { if (idxStr[v] == null) { idxStr[v] = nSi++; tambahan.push(`<si><t xml:space="preserve">${esc(v)}</t></si>`); } return idxStr[v]; };
+    let nSel = 0, nProd = 0;
+    B.produk.forEach((pb, bi) => {
+      const ai = PASANG[bi]; if (ai < 0) return;
+      const pa = A.produk[ai]; nProd++;
+      keys.forEach(k => {
+        const src = pa.sel[A.kolom[k]] || { v: "", angka: false };
+        const v = String(src.v ?? "");
+        let isi;
+        if (v === "") isi = null;
+        else if (src.angka) isi = { angka: true, v };
+        else if (ss != null) isi = { idx: simpanTeks(v) };
+        else isi = { angka: false, idx: null };
+        if (isi && isi.idx === null && !isi.angka) {               // file tanpa sharedStrings: tulis teks langsung
+          const ref = colName(B.kolom[k]) + pb.r;
+          xml = ubahSel(xml, pb.r, B.kolom[k], null).replace(new RegExp('<c r="' + ref + '"([^>]*)/>'), (m, a) => `<c r="${ref}"${a} t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`);
+        } else xml = ubahSel(xml, pb.r, B.kolom[k], isi);
+        nSel++;
+      });
+    });
+    const list = B.list.map(f => Object.assign({}, f));
+    list.find(f => f.name === B.target).baru = xml;
+    if (ss != null && tambahan.length) {
+      const total = nSi;
+      let ss2 = ss.replace(/<\/sst>\s*$/, tambahan.join("") + "</sst>");
+      ss2 = ss2.replace(/(<sst\b[^>]*?)\buniqueCount="\d+"/, `$1uniqueCount="${total}"`).replace(/(<sst\b[^>]*?)\bcount="\d+"/, (m, a) => { const c = +(/count="(\d+)"/.exec(m)[1]); return `${a}count="${c + tambahan.length}"`; });
+      list.find(f => f.name === "xl/sharedStrings.xml").baru = ss2;
+    }
+    const blob = await tulisZip(list);
+    const dasar = B.file.name.replace(/\.xlsx$/i, "").replace(/[^\p{L}\p{N} ._-]+/gu, " ").replace(/\s+/g, " ").trim() || "Toko B";
+    const nama = dasar + " - sudah disalin.xlsx";
+    const url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = nama; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    pesan("m3", `Selesai: ${nProd} produk diisi (${nSel} sel). File “${nama}” sudah diunduh — upload file ini di Edit produk massal Toko B.`, "ok");
+  } catch (err) { pesan("m3", "Gagal membuat file: " + (err.message || err), "e"); }
+  finally { btn.disabled = false; }
+});
+
+/* ================= PWA ================= */
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+let promptInst = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); promptInst = e; $("inst").hidden = false; });
+$("inst").addEventListener("click", async () => { if (!promptInst) return; promptInst.prompt(); await promptInst.userChoice; promptInst = null; $("inst").hidden = true; });
+render();
+</script>
+</body>
+</html>
