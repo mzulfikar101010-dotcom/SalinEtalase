@@ -50,7 +50,6 @@ td.no{color:var(--mute);text-align:right;width:36px}
 td .old{color:var(--mute);text-decoration:line-through;font-size:12.5px;overflow-wrap:anywhere}
 td .new{font-weight:600;overflow-wrap:anywhere}
 td small{display:block;color:var(--mute);font-size:12px}
-td select{width:100%;max-width:340px;font:400 13.5px var(--font);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
 td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 td.num .ch{color:var(--acc);font-weight:600}
 tr.skip td{opacity:.5}
@@ -91,13 +90,12 @@ tr.skip td{opacity:.5}
 
 <section class="card" id="cRes" hidden>
  <h2><span class="n">3</span>Pasangan produk</h2>
- <p class="sub">Urutannya otomatis disamakan baris per baris (baris 1 Toko A → baris 1 Toko B, dst.). Kalau ada yang salah pasang, ganti lewat pilihan di kolom “Ambil dari Toko A”.</p>
+ <p class="sub">Dipasangkan baris per baris: baris 1 Toko A → baris 1 Toko B, dan seterusnya. Pastikan urutan produk dummy di Toko B sama dengan urutan di Toko A.</p>
  <div class="sum" id="sum"></div>
  <div id="warn"></div>
- <div class="tblw"><table><thead><tr><th>#</th><th>Produk Toko B</th><th>Ambil dari Toko A</th><th>Harga</th><th>Stok</th><th>Berat</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <div class="tblw"><table><thead><tr><th>#</th><th>Produk Toko B</th><th>Diisi dari Toko A</th><th>Harga</th><th>Stok</th><th>Berat</th></tr></thead><tbody id="tb"></tbody></table></div>
  <div class="acts">
   <button class="p" id="go" type="button">Buat file untuk Toko B</button>
-  <button id="urut" type="button">Pasangkan ulang sesuai urutan</button>
  </div>
  <p class="msg" id="m3" hidden></p>
 </section>
@@ -279,14 +277,12 @@ async function muat(f, sisi, dz) {
 pasangDrop($("dzA"), $("fiA"), "A");
 pasangDrop($("dzB"), $("fiB"), "B");
 function pasangUrut() { PASANG = B.produk.map((_, i) => i < A.produk.length ? i : -1); }
-$("urut").addEventListener("click", () => { pasangUrut(); render(); toast("Dipasangkan ulang sesuai urutan baris"); });
 
 /* tabel pasangan */
 function render() {
   if (!A || !B) return;
   const tb = $("tb"); tb.innerHTML = "";
-  const keys = kunciAktif(), dipakai = {};
-  PASANG.forEach(i => { if (i >= 0) dipakai[i] = (dipakai[i] || 0) + 1; });
+  const keys = kunciAktif();
   let nUbah = 0;
   B.produk.forEach((pb, bi) => {
     const ai = PASANG[bi], pa = ai >= 0 ? A.produk[ai] : null;
@@ -299,18 +295,15 @@ function render() {
     if (pa) {
       const tg = [];
       if (pa.val("category") && pb.val("category") && pa.val("category") !== pb.val("category")) tg.push(["w", "Kategori beda — tetap " + pendek(pb.val("category").replace(/\s*\(\d+\)\s*$/, ""), 30)]);
-      if (dipakai[ai] > 1) tg.push(["e", "Produk A ini dipakai " + dipakai[ai] + "×"]);
       ["price", "quantity", "parcel_weight"].forEach((k, j) => { if (keys.includes(k) && !(Number(pa.val(k)) > 0)) tg.push(["e", ["Harga", "Stok", "Berat"][j] + " di Toko A kosong/0"]); });
       if (keys.includes("main_image") && !pa.val("main_image")) tg.push(["e", "Gambar utama di Toko A kosong"]);
       tg.forEach(([c, t]) => tdB.append(mk("span", "tag " + c, t)));
     } else tdB.append(mk("span", "tag", "Tidak diubah"));
     tr.append(tdB);
-    const tdS = mk("td"), sel = document.createElement("select");
-    sel.append(new Option("— jangan diubah —", "-1"));
-    A.produk.forEach((p, i) => sel.append(new Option((i + 1) + ". " + pendek(p.val("product_name"), 60), String(i))));
-    sel.value = String(ai);
-    sel.addEventListener("change", () => { PASANG[bi] = +sel.value; render(); });
-    tdS.append(sel); tr.append(tdS);
+    const tdS = mk("td");
+    if (pa) { tdS.append(mk("div", "new", (ai + 1) + ". " + pendek(pa.val("product_name"), 90))); }
+    else tdS.append(mk("small", "", "Tidak ada pasangan di Toko A"));
+    tr.append(tdS);
     [["price", rp], ["quantity", (v) => v || "–"], ["parcel_weight", (v) => v ? v + " g" : "–"]].forEach(([k, f]) => {
       const td = mk("td", "num");
       if (pa && keys.includes(k) && pa.val(k) !== pb.val(k)) { td.append(mk("div", "old", f(pb.val(k))), mk("div", "ch", f(pa.val(k)))); }
@@ -323,7 +316,7 @@ function render() {
   $("sum").innerHTML = "";
   [[A.produk.length, "produk di Toko A"], [B.produk.length, "produk di Toko B"], [nUbah, "akan diisi"]].forEach(([n, t]) => { const d = mk("div"); d.append(mk("b", "", n), mk("span", "", t)); $("sum").append(d); });
   const w = $("warn"); w.innerHTML = "";
-  if (A.produk.length !== B.produk.length) w.append(mk("p", "msg w", `Jumlah baris beda (Toko A ${A.produk.length}, Toko B ${B.produk.length}). Cek lagi pasangannya, mungkin ada produk yang belum masuk etalase dummy.`));
+  if (A.produk.length !== B.produk.length) w.append(mk("p", "msg w", `Jumlah baris beda (Toko A ${A.produk.length}, Toko B ${B.produk.length}). Produk yang tidak punya pasangan tidak diubah. Mungkin ada produk yang belum masuk etalase dummy.`));
   const hilang = keys.filter(k => A.kolom[k] == null || B.kolom[k] == null);
   if (hilang.length) w.append(mk("p", "msg w", "Kolom ini tidak ada di salah satu file, jadi dilewati: " + hilang.join(", ")));
   $("go").disabled = !nUbah || !keys.length;
